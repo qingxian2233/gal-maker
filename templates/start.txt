@@ -1,0 +1,17 @@
+; 入口场景：初始化全部剧情变量，然后进入第一幕
+setVar:aff=0;
+changeBg:bg_sample.webp -next;
+:这里是开头。把这一行换成你的第一句旁白。;
+changeFigure:heroine_normal.png -next;
+女主角:你好。;
+choose:打招呼:greet|走开:leave;
+label:greet;
+setVar:aff=aff+1;
+女主角:……你好呀。;
+jumpLabel:done;
+label:leave;
+setVar:aff=aff-1;
+:我没有停下来。;
+label:done;
+changeFigure:none -next;
+changeScene:end_sample.txt;

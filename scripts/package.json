@@ -1,0 +1,9 @@
+{
+  "name": "gal-maker-scripts",
+  "private": true,
+  "type": "module",
+  "description": "gal-maker 技能的 Node 脚本（占位图、立绘归一化/核对、WebP、冒烟测试）",
+  "dependencies": {
+    "puppeteer": "^24.43.1"
+  }
+}

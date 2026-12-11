@@ -1,0 +1,17 @@
+{
+  "_readme": "图像清单。gen_images.py 读它生成美术：有 refs 的条目走 /images/edits（把定稿设定图作为参考图上传），否则走 /images/generations。prompt 里的 {STYLE} {SPRITE} {REFNOTE} {角色KEY大写} 等由 bible 展开，保证画风和外观一致。type: sheet（设定图，写到项目 design/ 下）/ figure（立绘，PNG 透明底）/ bg / cg / ui（写到 webgal/game/ 下，建议 .webp）。ai:false 的条目不走 AI（如文字 logo）。",
+  "bible": {
+    "STYLE": "Soft cute anime visual-novel illustration, thin clean lineart, gentle pastel watercolor-like shading, warm natural light, high detail, no text, no letters, no watermark, no logo",
+    "SPRITE": "single full-body standing character sprite for a visual novel, facing the viewer at a slight three-quarter angle, entire body visible from the top of the head down to the shoes, centered with generous empty margin, isolated on a plain pure white background, no floor shadow, no scenery, no text labels",
+    "REFNOTE": "Use the attached reference sheet(s) ONLY to keep each character's design exactly consistent (face, hair color and style, eye color, accessories, outfit, colors); do not copy the sheet layout, labels or color swatches",
+    "SHEET": "A clean character design reference sheet on a plain white background, cute soft anime visual-novel art style, thin clean lineart, gentle pastel watercolor shading. Layout: top-left a small name label and height; top row three full-body standing views of the SAME character at the same scale labeled FRONT VIEW, SIDE VIEW, BACK VIEW; a column of four round color swatches at the left; bottom row: a close-up face portrait with a characteristic expression, a close-up of one key accessory, a close-up of the shoes, and a small chibi doodle of the character doing a signature activity",
+    "HEROINE": "（英文写外观：年龄、身高、发型发色、瞳色、标志性饰品、整套服装和鞋，越具体越稳）"
+  },
+  "sizes": { "bg": "1536x1024", "cg": "1536x1024", "ui": "1536x1024", "figure": "1024x1536", "sheet": "1536x1024" },
+  "items": [
+    { "id": "sheet_heroine_v1", "type": "sheet", "file": "design/sheets/heroine_v1.png", "title": "女主角设定图 第1版", "prompt": "{SHEET}. Name label: 女主角 163cm. Character: {HEROINE}" },
+    { "id": "heroine_normal", "type": "figure", "file": "figure/heroine_normal.png", "title": "女主角·常态", "prompt": "{STYLE}. {REFNOTE}. {SPRITE}. {HEROINE}. Expression: neutral gentle look", "refs": ["design/ref/heroine_sheet.png"] },
+    { "id": "title", "type": "ui", "file": "background/title.webp", "title": "标题画面", "prompt": "{STYLE}. Title screen key visual: ..., large calm empty area on the right side for a title. Do NOT write any game title, words, letters, logo or signature anywhere" },
+    { "id": "bg_sample", "type": "bg", "file": "background/bg_sample.webp", "title": "示例背景", "prompt": "{STYLE}. Background art for a visual novel, no people: ..." }
+  ]
+}

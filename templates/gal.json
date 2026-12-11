@@ -1,0 +1,26 @@
+{
+  "title": "{TITLE}",
+  "_cast_readme": "每个可攻略/常驻角色一项。key 只用小写字母数字（立绘文件名 = <key>_<表情>.png；图像清单 bible 里的外观片段名 = key 大写）。cm = 身高（立绘归一化用）；ref = 定稿设定图（生成立绘/CG 时作参考图）；exprs 第一个是基础表情；color/accent 只给占位图用。",
+  "cast": [
+    { "key": "heroine", "name": "女主角", "cm": 163, "ref": "design/ref/heroine_sheet.png", "exprs": ["normal", "smile", "worry", "serious"], "color": "#e7d8c9", "accent": "#e89aa8" }
+  ],
+  "_story_readme": "check_story.py 读这一段：policies 是「性格策略」，每次选使这些变量加权变化最大的选项，用来确认每个结局都能被有意达成。",
+  "story": {
+    "start": "start.txt",
+    "ending_prefix": "end_",
+    "endings": [],
+    "global_prefixes": ["epi_"],
+    "core_vars": ["aff"],
+    "policies": {
+      "一心一意": { "aff": 1 },
+      "回避": { "aff": -1 }
+    },
+    "bonus_scenes": [],
+    "chars_per_min": 300
+  },
+  "smoke": {
+    "start_button": "开始游戏",
+    "ending_markers": {},
+    "prefer_choices": []
+  }
+}
